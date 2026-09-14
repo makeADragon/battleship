@@ -1,0 +1,13 @@
+{
+  "name": "battleship-command",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A server-backed Battleship game against a computer opponent.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

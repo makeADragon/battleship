@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#010203" />
+    <title>BATTLESHIP // COMMAND DECK</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow-left" aria-hidden="true"></div>
+    <div class="page-glow page-glow-right" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Battleship command deck">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-copy"><strong>BATTLESHIP</strong><small>COMMAND DECK / 10-10</small></span>
+        </a>
+        <div class="server-state" aria-live="polite">
+          <span class="pulse-dot"></span>
+          <span id="connectionStatus">SERVER CONNECTING</span>
+        </div>
+      </header>
+
+      <main>
+        <section id="setupView" class="setup-view game-view">
+          <aside class="control-panel panel-surface">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">01 / PREPARATION</p>
+                <h2>함대를 배치하세요</h2>
+              </div>
+              <span class="panel-index">A</span>
+            </div>
+            <p class="panel-intro">함선을 선택한 뒤 그리드에 놓으세요. 함선은 가로나 세로로만 배치할 수 있습니다.</p>
+
+            <div class="fleet-list" id="fleetList" aria-label="배치할 함선 목록"></div>
+
+            <div class="placement-tools">
+              <button class="tool-button" id="rotateButton" type="button">
+                <span class="tool-icon rotate-icon" aria-hidden="true">↻</span>
+                <span>방향 전환 <b id="orientationLabel">가로</b></span>
+                <kbd>R</kbd>
+              </button>
+              <button class="tool-button secondary-tool" id="randomizeButton" type="button">
+                <span class="tool-icon dice-icon" aria-hidden="true">◆</span>
+                <span>자동 배치</span>
+              </button>
+              <button class="text-button" id="clearButton" type="button">배치 초기화</button>
+            </div>
+
+            <div class="ready-meter">
+              <div class="meter-label"><span>DEPLOYMENT STATUS</span><strong id="placementCount">0 / 5 READY</strong></div>
+              <div class="meter-track"><span id="placementProgress"></span></div>
+            </div>
+            <button class="primary-button complete-button" id="completeButton" type="button" disabled>
+              <span>배치 완료 · 교전 시작</span><span class="button-arrow">→</span>
+            </button>
+            <p class="microcopy"><span class="micro-dot"></span> 배치 완료 후 컴퓨터 함대가 공개되지 않은 채 교전이 시작됩니다.</p>
+          </aside>
+
+          <article class="board-card panel-surface">
+            <div class="board-heading">
+              <div>
+                <div class="board-title-line"><span class="board-live-dot"></span><h2>아군 해역</h2><span class="board-tag">YOUR WATERS</span></div>
+                <p>함선이 서로 겹치지 않도록 배치하세요.</p>
+              </div>
+              <div class="board-coordinate-note"><span>SECTOR</span><strong>ALPHA</strong></div>
+            </div>
+            <div class="board-frame">
+              <div id="placementBoard" class="board-grid" role="grid" aria-label="아군 함대 배치 보드"></div>
+            </div>
+            <div class="board-legend">
+              <span><i class="legend-swatch ship-swatch"></i>아군 함선</span>
+              <span><i class="legend-swatch preview-swatch"></i>배치 미리보기</span>
+              <span class="grid-note">A-J / 01-10</span>
+            </div>
+          </article>
+        </section>
+
+        <section id="battleView" class="battle-view game-view is-hidden">
+          <div class="battle-layout">
+            <article class="board-card panel-surface own-board-card">
+              <div class="board-heading">
+                <div>
+                  <div class="board-title-line"><span class="board-live-dot friendly-dot"></span><h2>아군 해역</h2><span class="board-tag">DEFEND</span></div>
+                  <p>컴퓨터도 명중하면 연속으로 공격합니다.</p>
+                </div>
+                <div class="fleet-counter"><strong id="playerShipsRemaining">5</strong><span>함선 잔존</span></div>
+              </div>
+              <div class="board-frame"><div id="playerBoard" class="board-grid" role="grid" aria-label="아군 전투 보드"></div></div>
+              <div class="board-legend">
+                <span><i class="legend-swatch ship-swatch"></i>아군 함선</span>
+                <span><i class="legend-swatch hit-swatch"></i>피격</span>
+                <span><i class="legend-swatch miss-swatch"></i>빗나감</span>
+              </div>
+            </article>
+
+            <div class="vs-divider" aria-hidden="true"><span>VS</span></div>
+
+            <article class="board-card panel-surface enemy-board-card">
+              <div class="board-heading">
+                <div>
+                  <div class="board-title-line"><span class="board-live-dot enemy-dot"></span><h2>적 해역</h2><span class="board-tag enemy-tag">TARGET</span></div>
+                  <p>빛나는 칸을 클릭해 공격하세요.</p>
+                </div>
+                <div class="fleet-counter enemy-counter"><strong id="enemyShipsRemaining">5</strong><span>함선 잔존</span></div>
+              </div>
+              <div class="board-frame"><div id="enemyBoard" class="board-grid enemy-grid" role="grid" aria-label="적 전투 보드"></div></div>
+              <div class="board-legend">
+                <span><i class="legend-swatch target-swatch"></i>공격 가능</span>
+                <span><i class="legend-swatch hit-swatch"></i>명중</span>
+                <span><i class="legend-swatch miss-swatch"></i>빗나감</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer-bar"><span>BATTLESHIP / SOLO PROTOCOL</span><span>SERVER-AUTHENTICATED MATCH</span></footer>
+    </div>
+    <section id="resultView" class="result-view is-hidden" aria-live="polite">
+      <div class="result-dialog panel-surface">
+        <div class="result-mark" id="resultMark">◎</div>
+        <p class="section-kicker">MISSION REPORT</p>
+        <h2 id="resultTitle">전투 종료</h2>
+        <p id="resultDescription"></p>
+        <button class="primary-button" id="newGameButton" type="button"><span>새 게임 시작</span><span class="button-arrow">↗</span></button>
+      </div>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
